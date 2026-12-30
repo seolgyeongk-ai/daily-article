@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매일 한 기사</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffd23f;color:#221d3d;font:22px/1.6 sans-serif;text-align:center;padding:24px;box-sizing:border-box;word-break:keep-all}</style>
+</head><body><p id="m">기사를 가져오고 있어요</p>
+<script>
+// 화면 틀만 있는 파일입니다. 주소 뒤 #k= 값이 있어야 가족 저장소에서 앱 화면을 가져옵니다.
+(async()=>{
+const L=(k,v)=>{try{return v===undefined?localStorage[k]||'':localStorage[k]=v}catch{return''}},say=t=>{const m=document.getElementById('m');if(m)m.textContent=t};
+const h=new URLSearchParams(location.hash.slice(1)).get('k')||'',K=/^[\w-]{20,}$/.test(h)?h:L('k');
+if(!K)return say('엄마가 보내 준 링크를 처음부터 끝까지 그대로 눌러 주세요.');
+if(L('k')!==K){L('page','');L('ver','')}L('k',K);
+const show=t=>{document.open();document.write(t);document.close()},old=L('page');if(old)show(old);
+try{const r=await fetch('https://script.google.com/macros/s/'+K+'/exec',{method:'POST',credentials:'omit',body:JSON.stringify({f:'getPage',a:[old?L('ver'):'']})}),j=await r.json();
+if(j.e)throw 0;const p=JSON.parse(j.v);if(p.html){L('page',p.html);L('ver',p.ver);if(!old)show(p.html)}}
+catch{if(!old)say('앱을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 열어 주세요.')}
+})();
+</script></body></html>
